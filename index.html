@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title> Royal Jewellery</title>
+
+<link rel="stylesheet" href="style.css">
+<script src="script.js"></script>
+
+ <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #f9fafb;
+            color: #1f2937;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 50px;
+            background: white;
+            border-bottom: 1px solid #eee;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: goldenrod;
+        }
+
+        .nav-links a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: goldenrod;
+        }
+
+        /* HEADER FIX */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            background: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        header nav a {
+            margin: 0 10px;
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+        }
+
+        header nav a:hover {
+            color: goldenrod;
+        }
+
+        /* SLIDER */
+       .slider {
+                position: relative;
+                width: 100%;
+                height: 400px;
+                overflow: hidden;
+                }
+
+        .slide {
+                position: absolute;
+                width: 100%;
+                 height: 400px;
+                object-fit: cover;
+                opacity: 0;
+                 transition: opacity 1s ease-in-out;
+                }
+
+        .slide.active {
+                opacity: 1;
+                }
+
+        /* HERO */
+        .hero {
+            text-align: center;
+            padding: 50px 20px;
+            background: white;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .hero button {
+            padding: 12px 25px;
+            border: none;
+            background: linear-gradient(45deg, goldenrod, #d4af37);
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .hero button:hover {
+            transform: scale(1.05);
+        }
+
+        /* FEATURES */
+        .features {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            padding: 40px 20px;
+            background: #fff;
+        }
+
+        .feature {
+            width: 30%;
+            transition: 0.3s;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature h4 {
+            margin-bottom: 5px;
+            color: goldenrod;
+        }
+
+        /* PRODUCTS */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+            gap: 25px;
+            padding: 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .card h3 {
+            margin: 10px 0;
+        }
+
+        .card p {
+            color: goldenrod;
+            font-weight: bold;
+        }
+
+        /* CATEGORIES */
+        .categories {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .category-box {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        .category {
+            padding: 20px 40px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            background: white;
+        }
+
+        .category:hover {
+            background: goldenrod;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* FOOTER */
+        .footer-container {
+            display: flex;
+            justify-content: space-around;
+            padding: 30px;
+            background: #111;
+            color: white;
+        }
+
+        .footer-container a {
+            color: #ccc;
+            text-decoration: none;
+        }
+
+        .footer-container a:hover {
+            color: goldenrod;
+        }
+
+        .copyright {
+            text-align: center;
+            background: #000;
+            color: #aaa;
+            padding: 10px;
+        }
+
+        /* MOBILE */
+        @media(max-width:768px){
+            header {
+                flex-direction: column;
+            }
+
+            .features {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .feature {
+                width: 100%;
+            }
+
+            .footer-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">💎 Royal Jewellery</div>
+
+<nav>
+
+<a href="index.html">Home</a>
+<a href="admin_login.html">Admin</a>
+<a href="products.php">Products</a>
+<a href="login_user.html">User Login</a>
+<a href="register_user.html">User Register</a>
+<a href="login_shop.html">Shopkeeper Login</a>
+<a href="register_shop.html">Shopkeeper Register</a>
+<a href="orders.php">My Orders</a>
+
+</nav>
+
+</header>
+
+<!-- IMAGE SLIDER -->
+<div class="slider">
+    <img src="images/modeljewellery.png" class="slide active">
+    <img src="images/jewellery-model.png" class="slide">
+    <img src="images/JewelleryModel.png" class="slide">
+</div>
+
+<!-- HERO SECTION -->
+<section class="hero">
+
+<h1>Luxury Jewellery Collection</h1>
+
+<p>Gold • Diamond • Silver</p>
+
+<button onclick="shop()">Shop Now</button>
+
+</section>
+
+
+<!-- FEATURED PRODUCTS -->
+<section class="featured">
+
+<h2 style="text-align:center;margin-top:30px;">🔥 Featured Jewellery</h2>
+
+<div class="products">
+
+<div class="card">
+<img src="images/jewellery-ring-gemstone.png"/>
+<h3>Gold Ring</h3>
+<p>₹12000</p>
+</div>
+
+<div class="card">
+<img src="images/jewellerey6.jpg"/>
+<h3>Diamond Necklace</h3>
+<p>₹45000</p>
+</div>
+
+<div class="card">
+<img src="images/earringjewellery.png"/>
+<h3>Silver Earrings</h3>
+<p>₹8000</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+<div class="footer-container">
+
+<div>
+<h3>Royal Jewellery</h3>
+<p>Luxury jewellery for every occasion.</p>
+</div>
+
+<div>
+<h3>Quick Links</h3>
+<a href="index.html">Home</a><br>
+<a href="products.php">Products</a><br>
+<a href="login_user.html">User Login</a>
+</div>
+
+<div>
+<h3>Contact</h3>
+<p>Email: royal@jewellery.com</p>
+<p>Phone: +91 9876543210</p>
+</div>
+
+</div>
+
+<p class="copyright">© 2026 Royal Jewellery Store</p>
+
+</footer>
+
+</body>
+</html>

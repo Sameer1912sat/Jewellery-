@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login</title>
+
+<style>
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#f9fafb,#eef2ff);
+}
+
+header{
+height:80px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 50px;
+background:white;
+box-shadow:0 4px 15px rgba(0,0,0,0.05);
+}
+
+.logo{
+font-size:22px;
+font-weight:bold;
+color:#4f46e5;
+}
+
+nav a{
+margin-left:15px;
+text-decoration:none;
+color:#333;
+font-weight:500;
+}
+
+nav a:hover{
+color:#4f46e5;
+}
+
+.form-section{
+min-height:calc(100vh - 80px);
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.form-container{
+display:flex;
+flex-direction:column;
+align-items:center;
+background:white;
+padding:40px;
+border-radius:12px;
+width:100%;
+max-width:400px;
+box-shadow:0 10px 40px rgba(0,0,0,0.1);
+}
+
+.form-group{
+position:relative;
+width:100%;
+margin-bottom:20px;
+}
+
+.form-group input{
+width:100%;
+padding:12px;
+border-radius:8px;
+border:1px solid #ccc;
+outline:none;
+}
+
+.form-group label{
+position:absolute;
+top:50%;
+left:12px;
+transform:translateY(-50%);
+color:#777;
+font-size:14px;
+background:white;
+padding:0 5px;
+transition:0.3s;
+}
+
+.form-group input:focus + label,
+.form-group input:valid + label{
+top:-8px;
+font-size:12px;
+color:#4f46e5;
+}
+
+.form-btn{
+width:100%;
+padding:12px;
+border:none;
+background:linear-gradient(45deg,#4f46e5,#6366f1);
+color:white;
+border-radius:8px;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+<div class="logo">💎 Royal Jewellery</div>
+<nav>
+<a href="index.html">Home</a>
+</nav>
+</header>
+
+<section class="form-section">
+
+<div class="form-container">
+
+<h2>Admin Login</h2>
+
+<form action="backend/admin_login.php" method="POST">
+
+<div class="form-group">
+<input type="email" name="email" required>
+<label>Email</label>
+</div>
+
+<div class="form-group">
+<input type="password" name="password" required>
+<label>Password</label>
+</div>
+
+<button class="form-btn">Login</button>
+
+</form>
+
+</div>
+
+</section>
+
+</body>
+</html>

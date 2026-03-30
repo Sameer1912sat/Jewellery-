@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>User Register</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+/* BODY */
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#f9fafb,#eef2ff);
+}
+
+/* HEADER */
+header{
+height:80px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 50px;
+background:white;
+box-shadow:0 4px 15px rgba(0,0,0,0.05);
+}
+
+.logo{
+font-size:22px;
+font-weight:bold;
+color:#4f46e5;
+}
+
+/* NAV */
+nav a{
+margin-left:15px;
+text-decoration:none;
+color:#333;
+font-weight:500;
+}
+
+nav a:hover{
+color:#4f46e5;
+}
+
+/* FORM SECTION */
+.form-section{
+min-height:calc(100vh - 80px);
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+/* FORM CONTAINER */
+.form-container{
+display:flex;
+flex-direction:column;
+align-items:center;
+background:white;
+padding:40px;
+border-radius:12px;
+width:100%;
+max-width:400px;
+box-shadow:0 10px 40px rgba(0,0,0,0.1);
+animation:fadeIn 0.6s ease-in-out;
+}
+
+.form-container h2{
+margin-bottom:20px;
+}
+
+/* FLOATING LABEL */
+.form-group{
+position:relative;
+width:100%;
+margin-bottom:20px;
+}
+
+.form-group input{
+width:100%;
+padding:12px;
+border-radius:8px;
+border:1px solid #ccc;
+outline:none;
+background:transparent;
+}
+
+.form-group label{
+position:absolute;
+top:50%;
+left:12px;
+transform:translateY(-50%);
+color:#777;
+font-size:14px;
+pointer-events:none;
+transition:0.3s;
+background:white;
+padding:0 5px;
+}
+
+/* FLOAT EFFECT */
+.form-group input:focus + label,
+.form-group input:valid + label{
+top:-8px;
+font-size:12px;
+color:#4f46e5;
+}
+
+/* BUTTON */
+.form-btn{
+width:100%;
+padding:12px;
+border:none;
+background:linear-gradient(45deg,#4f46e5,#6366f1);
+color:white;
+border-radius:8px;
+cursor:pointer;
+font-weight:600;
+transition:0.3s;
+box-shadow:0 5px 15px rgba(79,70,229,0.3);
+}
+
+.form-btn:hover{
+transform:translateY(-2px);
+box-shadow:0 10px 25px rgba(79,70,229,0.4);
+}
+
+/* LOCATION BUTTON */
+.loc-btn{
+width:100%;
+padding:10px;
+margin-top:-10px;
+margin-bottom:15px;
+border:none;
+background:#10b981;
+color:white;
+border-radius:8px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.loc-btn:hover{
+background:#059669;
+}
+
+/* ANIMATION */
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+/* MOBILE */
+@media(max-width:768px){
+header{
+flex-direction:column;
+height:auto;
+padding:15px;
+}
+}
+
+</style>
+
+<script>
+function getLocation(){
+    if(navigator.geolocation){
+        navigator.geolocation.getCurrentPosition(function(position){
+            let lat = position.coords.latitude;
+            let lon = position.coords.longitude;
+            document.getElementById("location").value = lat + "," + lon;
+        });
+    } else {
+        alert("Geolocation not supported");
+    }
+}
+</script>
+
+</head>
+
+<body>
+
+<header>
+<div class="logo">  Royal Jewellery</div>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="products.php">Products</a>
+<a href="login_user.html">Login</a>
+</nav>
+</header>
+
+<section class="form-section">
+
+<div class="form-container">
+
+<h2>User Registration</h2>
+
+<form action="backend/register.php" method="POST">
+
+<input type="hidden" name="role" value="user">
+
+<div class="form-group">
+<input type="text" name="name" required>
+<label>Name</label>
+</div>
+
+<div class="form-group">
+<input type="email" name="email" required>
+<label>Email</label>
+</div>
+
+<div class="form-group">
+<input type="password" name="password" required>
+<label>Password</label>
+</div>
+
+<div class="form-group">
+<input type="text" name="location" id="location" required>
+<label>Location</label>
+</div>
+
+<button type="button" class="loc-btn" onclick="getLocation()">Detect Location</button>
+
+<button class="form-btn" type="submit">Register</button>
+
+</form>
+
+<p>Already have account? <a href="login_user.html">Login</a></p>
+
+</div>
+
+</section>
+
+</body>
+</html>
